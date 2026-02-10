@@ -1,0 +1,367 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Organizador Escolar - TLP</title>
+
+<style>
+:root{
+    --azul:#1e3a8a;
+    --escuro:#0f172a;
+    --cinza:#f1f5f9;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:var(--cinza);
+}
+
+header{
+    background:var(--azul);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    display:flex;
+}
+
+nav{
+    width:220px;
+    background:var(--escuro);
+    color:white;
+    padding:20px;
+    min-height:100vh;
+}
+
+nav h3{
+    border-bottom:1px solid #334155;
+    padding-bottom:10px;
+}
+
+nav button{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    background:#1e293b;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:#334155;
+}
+
+main{
+    flex:1;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,.1);
+    display:none;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+}
+
+button.action{
+    background:var(--azul);
+    color:white;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button.action:hover{
+    opacity:0.9;
+    transform:scale(1.03);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:8px;
+    vertical-align: middle;
+}
+
+table button{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 8px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SEJA BEM-VINDO</h1>
+    <h3>Organizador Escolar – TLP</h3>
+</header>
+
+<div class="container">
+
+<nav>
+    <h3>NOME: Junilson Garcia Paposseco</h3>
+    <h3>Disciplina</h3>
+    <button onclick="openDisciplina()">TLP</button>
+</nav>
+
+<main>
+
+<div id="tlp" class="card">
+
+    <h2>Técnicas de Linguagem de Programação (TLP)</h2>
+
+    <button onclick="openTrimester(1)">1º Trimestre</button>
+    <button onclick="openTrimester(2)">2º Trimestre</button>
+    <button onclick="openTrimester(3)">3º Trimestre</button>
+
+    <!-- 1º TRIMESTRE -->
+    <div id="tri1" class="card">
+        <h3>1º Trimestre</h3>
+        <button class="action" onclick="backToDisciplina()">⬅ Voltar</button>
+
+        <h4>T1 – GitHub</h4>
+        <input id="github" placeholder="Link do GitHub">
+        <button class="action" onclick="saveGithub()">Guardar</button>
+        <p id="githubView"></p>
+
+        <h4>T2 – Multimédia</h4>
+        <input id="mediaFile" type="file" accept="image/*,video/*,audio/*">
+        <button class="action" onclick="addMedia()">Adicionar</button>
+        <table>
+            <thead>
+                <tr><th>Pré-visualização</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="tableMedia"></tbody>
+        </table>
+
+        <h4>T3 – Dados do Estudante</h4>
+        <input id="nome" placeholder="Nome">
+        <input id="idade" placeholder="Idade">
+        <input id="morada" placeholder="Morada">
+        <input id="nacionalidade" placeholder="Nacionalidade">
+        <input id="numero" placeholder="Número de Estudante">
+        <input id="sala" placeholder="Sala">
+        <input id="classe" placeholder="Classe">
+        <button class="action" onclick="saveStudent()">Guardar Dados</button>
+        <p id="studentMsg"></p>
+
+        <h4>T4 – Tabela de Informações</h4>
+        <input id="info1" placeholder="Adicionar informação">
+        <button class="action" onclick="addInfo('tlp_t1','info1','table1')">Adicionar</button>
+        <table>
+            <thead>
+                <tr><th>Informação</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="table1"></tbody>
+        </table>
+    </div>
+
+    <!-- 2º TRIMESTRE -->
+    <div id="tri2" class="card">
+        <h3>2º Trimestre</h3>
+        <button class="action" onclick="backToDisciplina()">⬅ Voltar</button>
+
+        <input id="info2" placeholder="Adicionar informação">
+        <button class="action" onclick="addInfo('tlp_t2','info2','table2')">Guardar</button>
+        <table>
+            <thead>
+                <tr><th>Informação</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="table2"></tbody>
+        </table>
+    </div>
+
+    <!-- 3º TRIMESTRE -->
+    <div id="tri3" class="card">
+        <h3>3º Trimestre</h3>
+        <button class="action" onclick="backToDisciplina()">⬅ Voltar</button>
+
+        <input id="info3" placeholder="Adicionar informação">
+        <button class="action" onclick="addInfo('tlp_t3','info3','table3')">Guardar</button>
+        <table>
+            <thead>
+                <tr><th>Informação</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="table3"></tbody>
+        </table>
+    </div>
+
+</div>
+
+</main>
+</div>
+
+<script>
+// Abrir disciplina
+function openDisciplina(){
+    document.querySelectorAll('.card').forEach(c => c.style.display="none");
+    document.getElementById('tlp').style.display="block";
+    openTrimester(1); // abre o 1º trimestre por padrão
+}
+
+// Abrir trimestre
+function openTrimester(n){
+    document.querySelectorAll('#tlp > .card').forEach(c => c.style.display="none");
+    document.getElementById("tri"+n).style.display="block";
+}
+
+// Voltar para disciplina
+function backToDisciplina(){
+    document.querySelectorAll('#tlp > .card').forEach(c => c.style.display="none");
+    document.getElementById('tlp').style.display="block";
+}
+
+// GitHub (T1)
+function saveGithub(){
+    localStorage.setItem("tlp_github", github.value);
+    loadGithub();
+}
+
+function loadGithub(){
+    let link=localStorage.getItem('tlp_github');
+    if(link){
+        github.value = link;
+        githubView.innerHTML = `🔗 GitHub: <a href="${link}" target="_blank">${link}</a>`;
+    }
+}
+
+// Dados do estudante (T3)
+function saveStudent(){
+    let student={
+        nome:nome.value,
+        idade:idade.value,
+        morada:morada.value,
+        nacionalidade:nacionalidade.value,
+        numero:numero.value,
+        sala:sala.value,
+        classe:classe.value
+    };
+    localStorage.setItem("student",JSON.stringify(student));
+    studentMsg.innerText = "✅ Dados guardados com sucesso";
+}
+
+function loadStudent(){
+    let s = JSON.parse(localStorage.getItem("student"));
+    if(!s) return;
+    nome.value=s.nome;
+    idade.value=s.idade;
+    morada.value=s.morada;
+    nacionalidade.value=s.nacionalidade;
+    numero.value=s.numero;
+    sala.value=s.sala;
+    classe.value=s.classe;
+}
+
+// Funções genéricas para tabelas
+function addInfo(key,inputId,tableId){
+    let input=document.getElementById(inputId);
+    if(input.value==="") return;
+    let data=JSON.parse(localStorage.getItem(key))||[];
+    data.push(input.value);
+    localStorage.setItem(key,JSON.stringify(data));
+    input.value="";
+    loadTable(key,tableId);
+}
+
+function loadTable(key,tableId){
+    let data=JSON.parse(localStorage.getItem(key))||[];
+    let table=document.getElementById(tableId);
+    table.innerHTML="";
+    data.forEach((d,i)=>{
+        table.innerHTML+=`
+        <tr>
+            <td>${d}</td>
+            <td><button onclick="removeInfo('${key}',${i},'${tableId}')">❌</button></td>
+        </tr>`;
+    });
+}
+
+function removeInfo(key,index,tableId){
+    let data=JSON.parse(localStorage.getItem(key));
+    data.splice(index,1);
+    localStorage.setItem(key,JSON.stringify(data));
+    loadTable(key,tableId);
+}
+
+// T2 – Multimédia (1º trimestre)
+function addMedia(){
+    let input = document.getElementById('mediaFile');
+    if(input.files.length===0) return;
+
+    let file = input.files[0];
+    let reader = new FileReader();
+    reader.onload = function(e){
+        let data = JSON.parse(localStorage.getItem('tlp_t1_media')) || [];
+        data.push({name:file.name,type:file.type,content:e.target.result});
+        localStorage.setItem('tlp_t1_media',JSON.stringify(data));
+        loadMedia();
+    };
+    reader.readAsDataURL(file);
+    input.value="";
+}
+
+function loadMedia(){
+    let data = JSON.parse(localStorage.getItem('tlp_t1_media')) || [];
+    let table = document.getElementById('tableMedia');
+    table.innerHTML="";
+    data.forEach((f,i)=>{
+        let mediaHTML="";
+        if(f.type.startsWith("image/")){
+            mediaHTML = `<img src="${f.content}" width="80">`;
+        } else if(f.type.startsWith("video/")){
+            mediaHTML = `<video src="${f.content}" width="120" controls></video>`;
+        } else if(f.type.startsWith("audio/")){
+            mediaHTML = `<audio src="${f.content}" controls></audio>`;
+        } else {
+            mediaHTML = f.name;
+        }
+        table.innerHTML+=`
+        <tr>
+            <td>${mediaHTML}</td>
+            <td><button onclick="removeMedia(${i})">❌</button></td>
+        </tr>`;
+    });
+}
+
+function removeMedia(index){
+    let data = JSON.parse(localStorage.getItem('tlp_t1_media'));
+    data.splice(index,1);
+    localStorage.setItem('tlp_t1_media',JSON.stringify(data));
+    loadMedia();
+}
+
+// Carregar dados ao iniciar
+loadTable('tlp_t1','table1');
+loadTable('tlp_t2','table2');
+loadTable('tlp_t3','table3');
+loadGithub();
+loadStudent();
+loadMedia();
+</script>
+
+</body>
+</html>
